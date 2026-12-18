@@ -1,0 +1,475 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Operational non-PII user profile for MOVE SMKN 1 Geger RBAC.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": {
+          "type": "string",
+          "enum": [
+            "super_admin",
+            "admin_sekolah",
+            "kepala_sekolah",
+            "waka_kurikulum",
+            "guru_pembimbing",
+            "siswa",
+            "mitra"
+          ]
+        },
+        "departmentCode": { "type": "string", "maxLength": 32 },
+        "className": { "type": "string", "maxLength": 32 },
+        "nisNip": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "departmentCode", "className", "nisNip", "status", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII sub-document strictly restricted to owner or admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "address": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "phone", "address", "createdAt", "updatedAt"]
+    },
+    "AdminRegistry": {
+      "title": "AdminRegistry",
+      "description": "Trusted registry of Super Admin and School Admin UIDs.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "level": { "type": "string", "enum": ["super_admin", "admin_sekolah"] },
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "level", "grantedBy", "createdAt"]
+    },
+    "MasterItem": {
+      "title": "MasterItem",
+      "description": "Master data entries: departments, classes, academic years, semesters, categories, partners, locations.",
+      "type": "object",
+      "properties": {
+        "entityType": {
+          "type": "string",
+          "enum": ["department", "class", "academic_year", "semester", "category", "partner", "location"]
+        },
+        "code": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "meta": { "type": "string", "maxLength": 240 },
+        "active": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["entityType", "code", "name", "meta", "active", "createdBy", "createdAt", "updatedAt"]
+    },
+    "MoveProgram": {
+      "title": "MoveProgram",
+      "description": "Umbrella MOVE vocational community service program.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "name": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "objective": { "type": "string", "maxLength": 600 },
+        "targetAudience": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "picName": { "type": "string", "maxLength": 120 },
+        "departmentCode": { "type": "string", "maxLength": 32 },
+        "period": { "type": "string", "maxLength": 64 },
+        "successIndicator": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["draft", "active", "archived"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "name", "objective", "targetAudience", "description", "picName", "departmentCode", "period", "successIndicator", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "MoveProject": {
+      "title": "MoveProject",
+      "description": "Community service vocational project spanning 10 lifecycle statuses and 4 MOVE phases.",
+      "type": "object",
+      "properties": {
+        "projectNumber": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "title": { "type": "string", "minLength": 4, "maxLength": 180 },
+        "category": { "type": "string", "maxLength": 80 },
+        "programId": { "type": "string", "maxLength": 128 },
+        "departmentCode": { "type": "string", "maxLength": 32 },
+        "className": { "type": "string", "maxLength": 32 },
+        "academicYear": { "type": "string", "maxLength": 32 },
+        "semester": { "type": "string", "enum": ["Ganjil", "Genap"] },
+        "leaderUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "leaderName": { "type": "string", "maxLength": 120 },
+        "supervisorUid": { "type": "string", "maxLength": 128 },
+        "supervisorName": { "type": "string", "maxLength": 120 },
+        "partnerName": { "type": "string", "maxLength": 160 },
+        "location": { "type": "string", "maxLength": 180 },
+        "latitude": { "type": "number", "description": "Optional GPS latitude (-90 to 90) for public Google Map pin." },
+        "longitude": { "type": "number", "description": "Optional GPS longitude (-180 to 180) for public Google Map pin." },
+        "startDate": { "type": "string", "maxLength": 20 },
+        "endDate": { "type": "string", "maxLength": 20 },
+        "problemStatement": { "type": "string", "maxLength": 1000 },
+        "proposedSolution": { "type": "string", "maxLength": 1000 },
+        "targetOutput": { "type": "string", "maxLength": 600 },
+        "successIndicator": { "type": "string", "maxLength": 600 },
+        "beneficiariesCount": { "type": "number" },
+        "servicesCount": { "type": "number" },
+        "productsCount": { "type": "number" },
+        "studentsCount": { "type": "number", "description": "Number of students in the MOVE group (2-5 students + 1 supervisor)." },
+        "estimatedValueIdr": { "type": "number", "description": "Estimated commercial service value in IDR if paid (service is 100% free for the community)." },
+        "satisfactionScore": { "type": "number" },
+        "isSustainable": { "type": "boolean" },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "submitted", "revision", "approved", "in_progress", "monitoring", "completed", "verified", "published", "rejected"]
+        },
+        "coverImage": { "type": "string", "maxLength": 300 },
+        "memberUids": { "type": "array" },
+        "investigationStatus": { "type": "string", "enum": ["pending", "submitted", "revision", "verified"] },
+        "actionStatus": { "type": "string", "enum": ["pending", "submitted", "revision", "verified"] },
+        "reflectionStatus": { "type": "string", "enum": ["pending", "submitted", "revision", "verified"] },
+        "demonstrationStatus": { "type": "string", "enum": ["pending", "submitted", "revision", "verified"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "projectNumber", "title", "category", "programId", "departmentCode", "className",
+        "academicYear", "semester", "leaderUid", "leaderName", "supervisorUid", "supervisorName",
+        "partnerName", "location", "startDate", "endDate", "problemStatement", "proposedSolution",
+        "targetOutput", "successIndicator", "beneficiariesCount", "servicesCount", "productsCount",
+        "satisfactionScore", "isSustainable", "status", "coverImage", "memberUids",
+        "investigationStatus", "actionStatus", "reflectionStatus", "demonstrationStatus",
+        "createdBy", "createdAt", "updatedAt"
+      ]
+    },
+    "ProjectMember": {
+      "title": "ProjectMember",
+      "description": "Student group member record in a MOVE project.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "nis": { "type": "string", "maxLength": 40 },
+        "className": { "type": "string", "maxLength": 32 },
+        "roleInTeam": { "type": "string", "maxLength": 80 },
+        "contributionSummary": { "type": "string", "maxLength": 600 },
+        "addedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "uid", "name", "nis", "className", "roleInTeam", "contributionSummary", "addedBy", "createdAt"]
+    },
+    "PhaseRecord": {
+      "title": "PhaseRecord",
+      "description": "Detailed record for Investigation, Action, Reflection, or Demonstration phase.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "phase": { "type": "string", "enum": ["investigation", "action", "reflection", "demonstration"] },
+        "summary": { "type": "string", "minLength": 4, "maxLength": 800 },
+        "details": { "type": "string", "maxLength": 2000 },
+        "findings": { "type": "string", "maxLength": 1000 },
+        "evidenceNote": { "type": "string", "maxLength": 500 },
+        "photoPreview": { "type": "string", "maxLength": 220000, "description": "Compressed stage photo watermarked with MOVE logo and stage tag." },
+        "photoTag": { "type": "string", "enum": ["", "investigation", "action", "reflection", "demonstration"] },
+        "status": { "type": "string", "enum": ["draft", "submitted", "revision", "verified"] },
+        "teacherFeedback": { "type": "string", "maxLength": 600 },
+        "verifiedBy": { "type": "string", "maxLength": 120 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "phase", "summary", "details", "findings", "evidenceNote", "status", "teacherFeedback", "verifiedBy", "authorUid", "authorName", "createdAt", "updatedAt"]
+    },
+    "ProjectJournal": {
+      "title": "ProjectJournal",
+      "description": "Activity journal and field documentation entry.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "date": { "type": "string", "maxLength": 20 },
+        "activityTitle": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "location": { "type": "string", "maxLength": 160 },
+        "participantsText": { "type": "string", "maxLength": 240 },
+        "result": { "type": "string", "maxLength": 1000 },
+        "obstacles": { "type": "string", "maxLength": 600 },
+        "solution": { "type": "string", "maxLength": 600 },
+        "followUp": { "type": "string", "maxLength": 600 },
+        "docCategory": { "type": "string", "maxLength": 60 },
+        "docCaption": { "type": "string", "maxLength": 240 },
+        "photoPreview": { "type": "string", "maxLength": 220000 },
+        "privacy": { "type": "string", "enum": ["internal", "public_approved"] },
+        "verificationStatus": { "type": "string", "enum": ["pending", "approved", "revision"] },
+        "teacherFeedback": { "type": "string", "maxLength": 600 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "date", "activityTitle", "location", "participantsText", "result", "obstacles", "solution", "followUp", "docCategory", "docCaption", "photoPreview", "privacy", "verificationStatus", "teacherFeedback", "authorUid", "authorName", "createdAt", "updatedAt"]
+    },
+    "ProjectAssessment": {
+      "title": "ProjectAssessment",
+      "description": "Individual student competency rubric assessment across Hard Skill, Soft Skill, and Reflective Learning (scale 1-4).",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "projectTitle": { "type": "string", "maxLength": 180 },
+        "departmentCode": { "type": "string", "maxLength": 32 },
+        "studentUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "nis": { "type": "string", "maxLength": 40 },
+        "assessorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "assessorName": { "type": "string", "maxLength": 120 },
+        "hardTechnical": { "type": "number" },
+        "hardTools": { "type": "number" },
+        "hardQuality": { "type": "number" },
+        "hardProblemSolving": { "type": "number" },
+        "softCommunication": { "type": "number" },
+        "softTeamwork": { "type": "number" },
+        "softDiscipline": { "type": "number" },
+        "softResponsibility": { "type": "number" },
+        "softCreativity": { "type": "number" },
+        "softInitiative": { "type": "number" },
+        "softEthics": { "type": "number" },
+        "refReflection": { "type": "number" },
+        "refSelfEval": { "type": "number" },
+        "refComprehension": { "type": "number" },
+        "refImprovement": { "type": "number" },
+        "hardAvg": { "type": "number" },
+        "softAvg": { "type": "number" },
+        "reflectiveAvg": { "type": "number" },
+        "finalScore": { "type": "number" },
+        "predicate": { "type": "string", "maxLength": 48 },
+        "notes": { "type": "string", "maxLength": 800 },
+        "certificateCode": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "projectId", "projectTitle", "departmentCode", "studentUid", "studentName", "nis",
+        "assessorUid", "assessorName",
+        "hardTechnical", "hardTools", "hardQuality", "hardProblemSolving",
+        "softCommunication", "softTeamwork", "softDiscipline", "softResponsibility", "softCreativity", "softInitiative", "softEthics",
+        "refReflection", "refSelfEval", "refComprehension", "refImprovement",
+        "hardAvg", "softAvg", "reflectiveAvg", "finalScore", "predicate", "notes", "certificateCode",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "CommunityRequest": {
+      "title": "CommunityRequest",
+      "description": "Service request and feedback submitted by Community Partners.",
+      "type": "object",
+      "properties": {
+        "requesterUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "partnerName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "organizationType": { "type": "string", "maxLength": 80 },
+        "departmentCode": { "type": "string", "maxLength": 32 },
+        "serviceCategory": { "type": "string", "maxLength": 100 },
+        "location": { "type": "string", "maxLength": 180 },
+        "latitude": { "type": "number", "description": "Optional GPS latitude (-90 to 90) tagged directly on Google Maps by the requester." },
+        "longitude": { "type": "number", "description": "Optional GPS longitude (-180 to 180) tagged directly on Google Maps by the requester." },
+        "description": { "type": "string", "maxLength": 1000 },
+        "urgency": { "type": "string", "enum": ["normal", "prioritas"] },
+        "status": { "type": "string", "enum": ["pending", "reviewed", "matched", "completed", "declined"] },
+        "rating": { "type": "number" },
+        "testimonial": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requesterUid", "partnerName", "organizationType", "departmentCode", "serviceCategory", "location", "description", "urgency", "status", "rating", "testimonial", "createdAt", "updatedAt"]
+    },
+    "CmsContent": {
+      "title": "CmsContent",
+      "description": "Dynamic CMS records for public website: news, gallery, achievements, testimonials, resources, showcase.",
+      "type": "object",
+      "properties": {
+        "contentType": { "type": "string", "enum": ["news", "gallery", "achievement", "testimonial", "resource", "showcase"] },
+        "title": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "excerpt": { "type": "string", "maxLength": 400 },
+        "body": { "type": "string", "maxLength": 3000 },
+        "category": { "type": "string", "maxLength": 80 },
+        "imageUrl": { "type": "string", "maxLength": 300 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "eventDate": { "type": "string", "maxLength": 20 },
+        "published": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["contentType", "title", "excerpt", "body", "category", "imageUrl", "authorName", "eventDate", "published", "featured", "createdBy", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable security and governance audit trail.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorName": { "type": "string", "maxLength": 120 },
+        "actorRole": { "type": "string", "maxLength": 40 },
+        "action": { "type": "string", "maxLength": 80 },
+        "targetCollection": { "type": "string", "maxLength": 64 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorName", "actorRole", "action", "targetCollection", "targetId", "summary", "createdAt"]
+    },
+    "PortalConfig": {
+      "title": "PortalConfig",
+      "description": "Editable public portal configuration controlling hero, about, 4 MOVE stages, active departments, school map hub, partner schools, and footer.",
+      "type": "object",
+      "properties": {
+        "heroEyebrow": { "type": "string", "maxLength": 120 },
+        "heroLine1": { "type": "string", "maxLength": 60 },
+        "heroLine2": { "type": "string", "maxLength": 60 },
+        "heroLine3": { "type": "string", "maxLength": 60 },
+        "heroDescription": { "type": "string", "maxLength": 500 },
+        "heroBadge": { "type": "string", "maxLength": 120 },
+        "heroImage": { "type": "string", "maxLength": 220000 },
+        "aboutHeading": { "type": "string", "maxLength": 180 },
+        "aboutParagraph1": { "type": "string", "maxLength": 1000 },
+        "aboutParagraph2": { "type": "string", "maxLength": 1000 },
+        "aboutQuote": { "type": "string", "maxLength": 400 },
+        "aboutImage": { "type": "string", "maxLength": 220000 },
+        "hubName": { "type": "string", "maxLength": 120 },
+        "hubShortLabel": { "type": "string", "maxLength": 40 },
+        "hubBadgeLabel": { "type": "string", "maxLength": 40 },
+        "hubAddress": { "type": "string", "maxLength": 240 },
+        "hubLat": { "type": "number" },
+        "hubLng": { "type": "number" },
+        "activeDepartments": { "type": "array" },
+        "stagesJson": { "type": "string", "maxLength": 10000 },
+        "partnerSchoolsJson": { "type": "string", "maxLength": 10000 },
+        "footerTagline": { "type": "string", "maxLength": 160 },
+        "footerCopyright": { "type": "string", "maxLength": 160 },
+        "allowPublicRequests": { "type": "boolean" },
+        "serviceRecordsSeeded": { "type": "boolean" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "heroEyebrow", "heroLine1", "heroLine2", "heroLine3", "heroDescription", "heroBadge", "heroImage",
+        "aboutHeading", "aboutParagraph1", "aboutParagraph2", "aboutQuote", "aboutImage",
+        "hubName", "hubShortLabel", "hubBadgeLabel", "hubAddress", "hubLat", "hubLng",
+        "activeDepartments", "stagesJson", "partnerSchoolsJson",
+        "footerTagline", "footerCopyright", "allowPublicRequests", "serviceRecordsSeeded",
+        "updatedBy", "updatedAt"
+      ]
+    },
+    "FieldServiceRecord": {
+      "title": "FieldServiceRecord",
+      "description": "Executed community service record displayed live on the public portal map, impact stats, village cards, and customer recap table (no citizen phone PII stored).",
+      "type": "object",
+      "properties": {
+        "departmentCode": { "type": "string", "maxLength": 32 },
+        "groupNumber": { "type": "number" },
+        "groupLabel": { "type": "string", "maxLength": 60 },
+        "students": { "type": "array" },
+        "dateIso": { "type": "string", "maxLength": 20 },
+        "dateLabel": { "type": "string", "maxLength": 40 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "occupation": { "type": "string", "maxLength": 80 },
+        "vehicleType": { "type": "string", "maxLength": 120 },
+        "plateNumber": { "type": "string", "maxLength": 40 },
+        "serviceSummary": { "type": "string", "maxLength": 240 },
+        "address": { "type": "string", "maxLength": 240 },
+        "villageShort": { "type": "string", "maxLength": 120 },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "checkpointCount": { "type": "number" },
+        "serviceFeeIdr": { "type": "number" },
+        "partsCostIdr": { "type": "number" },
+        "totalValueIdr": { "type": "number" },
+        "storyId": { "type": "string", "maxLength": 128 },
+        "photoUrl": { "type": "string", "maxLength": 220000 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "departmentCode", "groupNumber", "groupLabel", "students", "dateIso", "dateLabel",
+        "customerName", "occupation", "vehicleType", "plateNumber", "serviceSummary",
+        "address", "villageShort", "latitude", "longitude", "checkpointCount",
+        "serviceFeeIdr", "partsCostIdr", "totalValueIdr", "storyId", "photoUrl", "notes",
+        "published", "createdBy", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Non-PII operational profiles for RBAC roles."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "PII-isolated private contact information."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRegistry" },
+      "description": "Trusted administrator lookup table."
+    },
+    "/master_items/{itemId}": {
+      "schema": { "$ref": "#/entities/MasterItem" },
+      "description": "School master data tables (departments, classes, academic years, partners, categories)."
+    },
+    "/programs/{programId}": {
+      "schema": { "$ref": "#/entities/MoveProgram" },
+      "description": "Umbrella MOVE programs."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/MoveProject" },
+      "description": "Student community service projects with 10 lifecycle statuses."
+    },
+    "/projects/{projectId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/ProjectMember" },
+      "description": "Team members bound to parent project."
+    },
+    "/projects/{projectId}/phase_records/{phaseId}": {
+      "schema": { "$ref": "#/entities/PhaseRecord" },
+      "description": "Investigation, Action, Reflection, and Demonstration records."
+    },
+    "/projects/{projectId}/journals/{journalId}": {
+      "schema": { "$ref": "#/entities/ProjectJournal" },
+      "description": "Field activity journals and moderated photo documentation."
+    },
+    "/projects/{projectId}/assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/ProjectAssessment" },
+      "description": "Individual rubric assessments per student."
+    },
+    "/community_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/CommunityRequest" },
+      "description": "Community Partner service requests and testimonials."
+    },
+    "/cms_contents/{contentId}": {
+      "schema": { "$ref": "#/entities/CmsContent" },
+      "description": "Public website CMS content (news, gallery, achievements, testimonials, resources, showcase)."
+    },
+    "/portal_config/{configId}": {
+      "schema": { "$ref": "#/entities/PortalConfig" },
+      "description": "Live public portal appearance, 4 stages, active departments, school map hub, and partner schools configuration."
+    },
+    "/service_records/{recordId}": {
+      "schema": { "$ref": "#/entities/FieldServiceRecord" },
+      "description": "Executed field service records synced live to the public Google Map, stats, village cards, and recap table."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only governance audit trail."
+    }
+  }
+}

@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --move-purple: #5B21B6;
+    --move-purple-vivid: #6D28D9;
+    --move-purple-dark: #4C1D95;
+    --move-purple-deep: #240F4A;
+    --move-purple-midnight: #180A33;
+    --move-purple-soft: #EFE8FD;
+    --move-canvas: #F5F1FC;
+    --move-ink: #1A1033;
+    --move-gold: #F59E0B;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--move-canvas);
+    color: var(--move-ink);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Signature SMKN 1 Geger Royal Purple architectural surfaces */
+.move-hero-surface {
+  background-color: #1E0C3F;
+  background-image:
+    radial-gradient(circle at 84% 18%, rgba(139, 92, 246, 0.36), transparent 44%),
+    radial-gradient(circle at 12% 85%, rgba(245, 158, 11, 0.16), transparent 42%),
+    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(145deg, #190934 0%, #2B1259 52%, #3D1A78 100%);
+  background-size: auto, auto, 28px 28px, auto;
+}
+
+.move-lavender-canvas {
+  background-color: #F4EFFC;
+  background-image:
+    radial-gradient(circle at 92% 8%, rgba(124, 58, 237, 0.08), transparent 38%),
+    radial-gradient(circle at 6% 90%, rgba(91, 33, 182, 0.06), transparent 42%),
+    linear-gradient(180deg, #F7F4FD 0%, #EFEAF9 100%);
+}
+
+.move-pearl-canvas {
+  background-color: #FAF8FF;
+  background-image:
+    radial-gradient(circle at 10% 12%, rgba(109, 40, 217, 0.055), transparent 36%),
+    radial-gradient(circle at 90% 85%, rgba(245, 158, 11, 0.045), transparent 36%),
+    linear-gradient(180deg, #FBF9FF 0%, #F4EFFC 100%);
+}
+
+.move-royal-panel {
+  background-color: #240F4A;
+  background-image:
+    radial-gradient(circle at 88% 15%, rgba(167, 139, 250, 0.24), transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(245, 158, 11, 0.14), transparent 40%),
+    linear-gradient(135deg, #1C0B3B 0%, #2F1461 55%, #4C1D95 100%);
+}
+
+.move-workspace-bg {
+  background-color: #F4F0FC;
+  background-image:
+    radial-gradient(circle at 95% 4%, rgba(109, 40, 217, 0.08), transparent 34%),
+    radial-gradient(circle at 4% 96%, rgba(91, 33, 182, 0.06), transparent 36%),
+    linear-gradient(180deg, #F6F3FD 0%, #EEE8FA 100%);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@keyframes moveHeroFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-move-float {
+  animation: moveHeroFloat 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

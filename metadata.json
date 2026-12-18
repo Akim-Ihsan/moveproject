@@ -1,0 +1,6 @@
+{
+  "name": "MOVE SMKN 1 Geger",
+  "description": "Integrated Community Service Based Vocational Learning Platform — SMK Negeri 1 Geger, Kabupaten Madiun. Belajar. Melayani. Berdampak.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

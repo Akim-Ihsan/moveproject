@@ -1,0 +1,11 @@
+{
+  "name": "MOVE SMKN 1 Geger",
+  "short_name": "MOVE SMKN1G",
+  "description": "Integrated Community Service Based Vocational Learning Platform — SMK Negeri 1 Geger, Kabupaten Madiun.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8F7FC",
+  "theme_color": "#5B21B6",
+  "lang": "id",
+  "orientation": "portrait-primary"
+}
